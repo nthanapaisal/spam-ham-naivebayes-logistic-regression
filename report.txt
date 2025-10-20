@@ -1,0 +1,361 @@
+• A detailed write-up reporting accuracy, precision, recall, and F1-score for the following models on all three test datasets (treat spam = 1 as the positive class for preci-
+sion/recall/F1 ):
+
+Bad data files: 
+# Bad Files
+# ./enron1/train/spam/2042.2004-08-30.GP.spam.txt
+# ./enron1/train/spam/4350.2005-04-23.GP.spam.txt
+# ./enron1/test/spam/4201.2005-04-05.GP.spam.txt
+# ./enron1/test/spam/4566.2005-05-24.GP.spam.txt
+# ./enron2/train/spam/2248.2004-09-23.GP.spam.txt
+# ./enron2/test/spam/1414.2004-06-24.GP.spam.txt
+# ./enron4/train/spam/5334.2005-06-03.GP.spam.txt
+# ./enron4/train/spam/3489.2004-12-10.GP.spam.txt
+# ./enron4/train/spam/1064.2004-05-04.GP.spam.txt
+# ./enron4/train/spam/2441.2004-09-21.GP.spam.txt
+# ./enron4/train/spam/5229.2005-05-19.GP.spam.txt
+# ./enron4/train/spam/5268.2005-05-24.GP.spam.txt
+# ./enron4/test/spam/4102.2005-01-31.GP.spam.txt
+# ./enron4/test/spam/1474.2004-06-16.GP.spam.txt
+# ./enron4/test/spam/5840.2005-08-17.GP.spam.txt
+# ./enron4/test/spam/2286.2004-09-09.GP.spam.txt
+# ./enron4/test/spam/5591.2005-07-07.GP.spam.txt
+# ./enron4/test/spam/0978.2004-04-27.GP.spam.txt
+# ./enron4/test/spam/5743.2005-07-29.GP.spam.txt
+
+– Multinomial Naive Bayes (Bag of Words model)
+--------BoW Prediction--------
+Dataset: enron1
+Accuracy: 0.9361233480176211
+Precision: 0.927536231884058
+Recall: 0.8707482993197279
+F1score: 0.8982456140350877
+--------BoW Prediction--------
+Dataset: enron2
+Accuracy: 0.949685534591195
+Precision: 0.9133858267716536
+Recall: 0.8992248062015504
+F1score: 0.9062500000000001
+--------BoW Prediction--------
+Dataset: enron4
+Accuracy: 0.9701492537313433
+Precision: 0.9670050761421319
+Recall: 0.9921875
+F1score: 0.9794344473007711
+
+Multinomial Naive Bayes (Bag of Words) models' classification performance across the dataset are consisted of high accuracy and precision.
+Enron1 and Enron2 recall metrics are around 87-89% which indicate that the model missed some spams detections. However, very cautious of false positive (high precision).
+From the results, enron4 metrics are almost close to 1.0, it has the best f1 score and recall ~97%.
+Because this is Naive Bayes, it takes into account of the word independence and its frequencies.
+It could be that Enron4 have repetitive spam keywords and easier separation, different distribution of spam vs ham which causes the model to able to detech moost of the spams.
+
+
+– Bernoulli Naive Bayes (Binary/Discrete model)
+--------Bernoulli Prediction--------
+Dataset: enron1
+Accuracy: 0.7312775330396476
+Precision: 0.8787878787878788
+Recall: 0.19727891156462585
+F1score: 0.3222222222222222
+--------Bernoulli Prediction--------
+Dataset: enron2
+Accuracy: 0.7735849056603774
+Precision: 0.8888888888888888
+Recall: 0.18604651162790697
+F1score: 0.3076923076923077
+--------Bernoulli Prediction--------
+Dataset: enron4
+Accuracy: 0.9216417910447762
+Precision: 0.9014084507042254
+Recall: 1.0
+F1score: 0.9481481481481481
+
+Bernoulli Naive Bayes (Binary/Discrete) models' classification performance across the datasets have performed very poorly across all the metrics.
+Enron4 metrics are somewhat acceptible but this could be due to the dataset have a lot of distinct spam words.  
+Enron1 and Enron2 Recall and F1scire are extremely low, even though precisions are cautious of false positive, it completely missed most of the spams.
+Bernoulli does not take word frequencies into the account and only care if the word appears once. This is likely the reason why the performance are poor for enron1 and enron2.
+
+
+– Logistic Regression (both Bag of Words and Bernoulli models)
+------Logisti Regression BoW: Dataset enron1------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9481481481481482
+Precision: 0.9230769230769231
+Recall: 0.9411764705882353
+F1score: 0.9320388349514563
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9407407407407408
+Precision: 0.9387755102040817
+Recall: 0.9019607843137255
+F1score: 0.92
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9037037037037037
+Precision: 0.9523809523809523
+Recall: 0.7843137254901961
+F1score: 0.8602150537634408
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9407407407407408
+Precision: 0.9574468085106383
+Recall: 0.8823529411764706
+F1score: 0.9183673469387754
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9259259259259259
+Precision: 0.9361702127659575
+Recall: 0.8627450980392157
+F1score: 0.8979591836734694
+------Logisti Regression with full dataset: Dataset enron1------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9559471365638766
+Precision: 0.9096774193548387
+Recall: 0.9591836734693877
+F1score: 0.933774834437086
+------Logisti Regression BoW: Dataset enron2------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.935251798561151
+Precision: 0.9333333333333333
+Recall: 0.875
+F1score: 0.9032258064516129
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.9280575539568345
+Precision: 0.8958333333333334
+Recall: 0.8958333333333334
+F1score: 0.8958333333333334
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.9280575539568345
+Precision: 0.9130434782608695
+Recall: 0.875
+F1score: 0.8936170212765957
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.935251798561151
+Precision: 0.9333333333333333
+Recall: 0.875
+F1score: 0.9032258064516129
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.9136690647482014
+Precision: 0.9285714285714286
+Recall: 0.8125
+F1score: 0.8666666666666666
+------Logisti Regression with full dataset: Dataset enron2------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.9433962264150944
+Precision: 0.9112903225806451
+Recall: 0.875968992248062
+F1score: 0.893280632411067
+------Logisti Regression BoW: Dataset enron4------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9559748427672956
+Precision: 0.9435483870967742
+Recall: 1.0
+F1score: 0.970954356846473
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9559748427672956
+Precision: 0.9435483870967742
+Recall: 1.0
+F1score: 0.970954356846473
+------Logisti Regression with full dataset: Dataset enron4------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9645522388059702
+Precision: 0.9528535980148883
+Recall: 1.0
+F1score: 0.9758576874205844
+------Logisti Regression Bernoulli: Dataset enron1------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9259259259259259
+Precision: 0.9555555555555556
+Recall: 0.8431372549019608
+F1score: 0.8958333333333333
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9185185185185185
+Precision: 0.9545454545454546
+Recall: 0.8235294117647058
+F1score: 0.8842105263157896
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9185185185185185
+Precision: 0.9545454545454546
+Recall: 0.8235294117647058
+F1score: 0.8842105263157896
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9185185185185185
+Precision: 0.9545454545454546
+Recall: 0.8235294117647058
+F1score: 0.8842105263157896
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9111111111111111
+Precision: 0.9534883720930233
+Recall: 0.803921568627451
+F1score: 0.8723404255319148
+------Logisti Regression with full dataset: Dataset enron1------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron1
+Accuracy: 0.9581497797356828
+Precision: 0.9266666666666666
+Recall: 0.9455782312925171
+F1score: 0.936026936026936
+------Logisti Regression Bernoulli: Dataset enron2------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.8920863309352518
+Precision: 0.9230769230769231
+Recall: 0.75
+F1score: 0.8275862068965517
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.8776978417266187
+Precision: 0.918918918918919
+Recall: 0.7083333333333334
+F1score: 0.8000000000000002
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.8992805755395683
+Precision: 0.925
+Recall: 0.7708333333333334
+F1score: 0.840909090909091
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.8992805755395683
+Precision: 0.9047619047619048
+Recall: 0.7916666666666666
+F1score: 0.8444444444444444
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.8920863309352518
+Precision: 0.9230769230769231
+Recall: 0.75
+F1score: 0.8275862068965517
+------Logisti Regression with full dataset: Dataset enron2------
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron2
+Accuracy: 0.9371069182389937
+Precision: 0.9090909090909091
+Recall: 0.8527131782945736
+F1score: 0.88
+------Logisti Regression Bernoulli: Dataset enron4------
+evaluation for regularization 0.0 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9559748427672956
+Precision: 0.9435483870967742
+Recall: 1.0
+F1score: 0.970954356846473
+evaluation for regularization 0.005 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9559748427672956
+Precision: 0.9435483870967742
+Recall: 1.0
+F1score: 0.970954356846473
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+evaluation for regularization 0.05 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+evaluation for regularization 0.1 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9622641509433962
+Precision: 0.9512195121951219
+Recall: 1.0
+F1score: 0.975
+------Logisti Regression with full dataset: Dataset enron4------
+evaluation for regularization 0.01 with learning rate 0.001
+Dataset: enron4
+Accuracy: 0.9682835820895522
+Precision: 0.9576059850374065
+Recall: 1.0
+F1score: 0.978343949044586
+
+
+Logistic Regression have high performance overall. Both BoW and Bernoulli across three datatsets have very similar f1scores ~.93, ~.89 ~.97. 
+The dataset that has the highest recall and f1score is Enron4, 1.0 and 0.978 (respectively). 
+The models were tuned regularize_metric = [0.0, 0.005, 0.01, 0.05, 0.1], learning_rate = 0.001, max_iter = 500 for both BoW and Bernoulli.
+After selecting winners, I used that hyperparameter to train on the full train dataset and the evaluation metrics produced from the actual test data. 
+Enron1: Both models BoW and Bernoulli have very close on all the metrics
+Enron2: Both models' recalls are around .87 vs .85, they are missing some spams. Enron2 is more likely noisier than other datasets, however still strong balance.
+Enron4: The dataset is a clean and nice dataset for both mmodels, the performance are almost perfect on both of the models on this dataset. 
+BoW has 1.0 recall which mean it didn't miss any spam at all. 
+Logistic Regression optimized decision boundaries which closer the gap between BoW and Bernoulli, versus what we saw in the Nayes Bayes.
+
+• Describe how hyperparameters were tuned (e.g., values of λ, iteration
+limits)
+- My regularization parameters I used for tunings are  regularize_metric = [0.0, 0.005, 0.01, 0.05, 0.1] with learning_rate = 0.001
+- Originally there were some negative values then I realized that the this hyperparamter cannot be zero so I tried from 0.0 to 0.1
+- The model trained models with all of these mentioned hyperparameters using train data that was split 70/30, evaluated on the 30%, and picked winners that have the highest f1score.
+- After that I applied the winner hyperparameter to train the full training data then used the test data to evaluate the final model.
+- the original iteration I was trying to make sure my code work was iter = 10 then iter = 50. I realized all my metrics performance were horrible (<.50).
+- I decided to follow the instruction and tried iter = 500 which causes the f1score to improve significally to (>.87)
+
+• Answer the following questions in your report:
+1. Did Naive Bayes or Logistic Regression perform better? Why?
+- LR completed closed the gap between BoW Naive Bayes and Bernoulli Naive Bayes, outperformed naive bayes overall. 
+- LR directly optimized decision boundary, no independence assumption which causes it to be more flexible.
+- From previous report, we know that enron1 and enron2 are noisy data, and enron4 is distinctive and frequent which is why LR outperformed NB in enron1 and enron2.
+
+2. Which combination of algorithm and data representation yielded the best performance? Why?
+- LR outperformed NB overall and Bernoulli Logistic Regression have the highest f1score across all datatsets, except enron4.
+- As mentioned, Mltinomial Naive Bayes BoW has the highest f1score for enron4 but this could be due to enron4 being considered an easy dataset,
+meaninig words are easily distinct and high frequencies (it's obvious!). 
+- Logistic Regression is great here because it the weights of each words were learned and improving by tuning and help in decision making, however, 
+this complication is not needed for enron4 as the Mltinomial Naive Bayes BoW is more simple and effective for this dataset.
+
+3. Did Multinomial Naive Bayes perform better than Logistic Regression on the Bag
+of Words representation? Explain.
+- Yes only enron4. From the result, Logistic Regression BoW have the highest f1 scores for enron1 and enron2 because it can learn features and weights and handle the relationship between features.
+In enron4, it is possible that the dataset has simplier and better structure data which is why LR BoW performs better unlike enron1 and enron2 that required more complex
+algorithm to capture higher variety and noisy datasets. 
+
+4. Did Bernoulli Naive Bayes perform better than Logistic Regression on the Bernoulli
+representation? Explain.
+- No, LR Bernoulli out performed Bernoulli Naive Bayes and captured most spams. 
+- LR optimized deicion boundaries versus Bernoulli Naive Bayes which does not care for frequencies of the word at all.
+- if it cares about the word frequencies similar to BoW Naive Bayes then maybe it has a chance, but it's worse.
+- LR Bernoulli > LR BoW > BoW NB > Bernoulli NB. 
+
+
+AI Chats History:
+- Because the chats are very long it is easier to put links to the chats in here. 
+https://chatgpt.com/share/68d49326-7f68-8009-a121-1dd3b732677b
+https://chatgpt.com/share/68d49336-c6ac-8009-b96d-5e01fb313eb5
+https://chatgpt.com/share/68d49341-4100-8009-991a-66bc381d7b9a
+https://chatgpt.com/share/68ccd4d4-5e44-8009-8355-753ff87be6dc
